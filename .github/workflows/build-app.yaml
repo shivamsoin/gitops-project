@@ -50,6 +50,12 @@ jobs:
           git add helm/logger/deployment.yaml
           git commit -m "chore: bump image to ${{ steps.vars.outputs.sha_short }}" || echo "no changes"
           git push
+
+      - name: Show OIDC claims
+        run: |
+          TOKEN=$(curl -sH "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+          echo "$TOKEN" | cut -d. -f2 | base64 -d 2>/dev/null | jq '{iss, aud, sub, job_workflow_ref}'
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
