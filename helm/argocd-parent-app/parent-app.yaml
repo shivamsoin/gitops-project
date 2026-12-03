@@ -4,7 +4,7 @@ metadata:
   name: apps
   namespace: argocd
 spec:
-  project: gitops-project
+  project: default
 
   source:
     repoURL: https://github.com/shivamsoin/gitops-project.git
