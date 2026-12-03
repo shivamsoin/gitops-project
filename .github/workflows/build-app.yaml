@@ -49,3 +49,11 @@ jobs:
           git add helm/logger/deployment.yaml
           git commit -m "chore: bump image to ${{ steps.vars.outputs.sha_short }}" || echo "no changes"
           git push
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          audience: sts.amazonaws.com
+          aws-region: us-east-1
+          role-to-assume: arn:aws-cn:iam::123456789100:role/my-github-actions-role
+
+      
