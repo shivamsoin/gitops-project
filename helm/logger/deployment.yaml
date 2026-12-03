@@ -15,5 +15,5 @@ spec:
     spec:
       containers:
         - name: logger
-          image: shivamsoin0408/log-generator:da49765
+          image: shivamsoin0408/log-generator:8ee5268
           imagePullPolicy: IfNotPresent
