@@ -61,6 +61,6 @@ jobs:
         with:
           audience: sts.amazonaws.com
           aws-region: us-east-1
-          role-to-assume: arn:aws-cn:iam::123456789100:role/my-github-actions-role
+          role-to-assume: arn:aws:iam::533267040025:role/ECRRole
 
       
